@@ -57,8 +57,9 @@ Lint/Format は **oxlint + oxfmt**（ESLint/Prettier ではない）。多くは
 - **`type` を使う。`interface` は使わない**（例外: `*.d.ts` のモジュール拡張のみ）。
 - **ドメイン型の真実源は `src/store/types.ts`**。zod は `src/store/schema.ts` に分離し、**`AssertEqual` でビルド時に構造一致を強制**する。schema 変更時は types.ts と必ず一致させる（`z.infer` を型の源にしない）。
   ```ts
-  type AssertEqual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
-  const schemaMatchesAppState: AssertEqual<SchemaAppState, AppState> = true;
+  type AssertEqual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+  type Expect<T extends true> = T;
+  export type SchemaMatchesAppState = Expect<AssertEqual<SchemaAppState, AppState>>;
   ```
 - **React props 型はコンポーネント内ローカルに `type Props = { ... }`**。HTML 要素拡張は交差型（`ButtonHTMLAttributes<HTMLButtonElement> & { ... }`）。
 - **React 19 流儀**: `forwardRef` を使わず `ref?: Ref<T>` を props に含める。
