@@ -75,9 +75,9 @@ export const appStateSchema = z.object({
 // 型整合チェック: appStateSchema の infer が types.ts の AppState と構造一致することを
 // ビルド時に保証する。ズレたら型エラーで落ちる。types.ts が真実源。
 type SchemaAppState = z.infer<typeof appStateSchema>;
-type AssertEqual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
-const schemaMatchesAppState: AssertEqual<SchemaAppState, AppState> = true;
-void schemaMatchesAppState;
+type AssertEqual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+type Expect<T extends true> = T;
+export type SchemaMatchesAppState = Expect<AssertEqual<SchemaAppState, AppState>>;
 
 export const sanitizeAppState = (state: AppState): AppState => {
   const tournamentIds = new Set(Object.keys(state.tournaments));
