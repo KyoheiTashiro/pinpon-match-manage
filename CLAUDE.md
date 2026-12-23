@@ -28,7 +28,7 @@ Lint/Format は ESLint/Prettier ではなく **oxlint + oxfmt**。CI 相当チ�
 
 ## ドキュメント
 
-設計の真実源は `docs/` に集約。**実装変更時は対応 docs の更新も検討**。目次 → [docs/README.md](docs/README.md)。
+設計の真実源は `docs/` に集約。**実装変更時は対応 docs の更新と、stories / test の追加・更新も検討**。docs は skill `docs-sync` の対応表で探す。目次 → [docs/README.md](docs/README.md)。
 
 - [coding-standards.md](docs/coding-standards.md) — コーディング規約
 - [architecture/store.md](docs/architecture/store.md) — ストア設計（zustand・スライス・永続化・migrate/merge）
@@ -53,7 +53,6 @@ Lint/Format は ESLint/Prettier ではなく **oxlint + oxfmt**。CI 相当チ�
 
 ## このリポジトリの自動チェック
 
-`.claude/hooks/` に2つのフックを登録済み（`.claude/settings.local.json`）:
+`.claude/hooks/` のフックを `.claude/settings.local.json` に登録済み:
 
-- **post-edit-reminder.sh**（PostToolUse Write|Edit）: `src/` 編集時に「対応 docs の更新」「stories/test の追加検討」をリマインドする（test/stories/`.d.ts` は対象外）。
 - **stop-ci-check.sh**（Stop）: 作業終了時に変更があれば `lint:typed → format:check → test` を実行し、失敗したら差し戻す。これらが通る状態で終えること。
